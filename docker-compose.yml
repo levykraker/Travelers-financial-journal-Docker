@@ -1,0 +1,29 @@
+services:
+  web:
+    container_name: Travel-financial-journal-front
+    image: anawalinski/reactjs-sandbox
+    restart: unless-stopped
+    volumes:
+      - "${WEB_DIR}:/opt/project"
+    ports:
+      - "${WEB_PORT}:3000"
+  api:
+    container_name: Travel-financial-journal-backend
+    image: anawalinski/reactjs-sandbox
+    restart: unless-stopped
+    volumes:
+      - "${BACKEND_DIR}:/opt/project"
+    ports:
+      - "${API_PORT}:3000"
+  db:
+    container_name: Travel-financial-journal-mongoDB
+    image: mongodb/mongodb-community-server:latest
+    restart: unless-stopped
+    environment:
+      - MONGODB_INITDB_ROOT_USERNAME=${MONGO_ROOT}
+      - MONGODB_INITDB_ROOT_PASSWORD=${MONGO_PASS}
+      - MONGO_INITDB_DATABASE=${MONGO_DB}
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data/db

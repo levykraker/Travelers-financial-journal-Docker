@@ -1,0 +1,6 @@
+[submodule "Travelers-financial-journal-Frontend"]
+	path = Travelers-financial-journal-Frontend
+	url = git@github.com:levykraker/Travelers-financial-journal-Frontend.git
+[submodule "Travelers-financial-journal-Backend"]
+	path = Travelers-financial-journal-Backend
+	url = git@github.com:levykraker/Travelers-financial-journal-Backend.git
