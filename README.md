@@ -55,15 +55,13 @@ MONGO_ROOT=adm <--- Root user for DB
 MONGO_PASS=P@SSW0rd <--- Root password for DB 
 MONGO_DB= APIDB <--- Name of DB 
 ```
-4. Go to `Travelers-financial-journal-Frontend` directory and run `npm install`
-5. In `Travelers-financial-journal-Frontend` create `.env` file. Should contains variables:
-``REACT_APP_API_URL="http://192.168.22.22:3000/api"  <--- IP of API with :PORT/api`` 
-5. Go to `Travelers-financial-journal-Backend` directory and run `npm install`
-6. In `Travelers-financial-journal-Backend` create `.env` file. Should contains variables:
+4. In `Travelers-financial-journal-Frontend` create `.env` file. Should contain exactly variable. You can copy and paste:
+``REACT_APP_API_URL="/api""`` 
+5. In `Travelers-financial-journal-Backend` create `.env` file. Should contains variables:
 ```
 DB_STRING = mongodb://adm:P%40SSW0rd@Travel-financial-journal-mongoDB:27017/ <--- connection string based on your variables from main .env
-DB_NAME = <--- DB name based on your variables from main .env
-API_PORT = <--- API port based your variables from main .env
+DB_NAME = APIDB <--- DB name based on your variables from main .env. Should be the same as in .env in main directory.
+API_PORT = 3000 <--- API port based your variables from main .env based should be 3000. 
 JWT_SECRET = <--- Generated JWT secret
 ```
 After all this steps your application should be available under your API and port what you specify for frontend. 

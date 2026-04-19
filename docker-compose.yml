@@ -1,20 +1,20 @@
 services:
-  web:
+  front:
     container_name: Travel-financial-journal-front
     image: anawalinski/reactjs-sandbox
     restart: unless-stopped
     volumes:
       - "${WEB_DIR}:/opt/project"
-    ports:
-      - "${WEB_PORT}:3000"
+    expose:
+      - "3000"
   api:
     container_name: Travel-financial-journal-backend
     image: anawalinski/reactjs-sandbox
     restart: unless-stopped
     volumes:
       - "${BACKEND_DIR}:/opt/project"
-    ports:
-      - "${API_PORT}:3000"
+    expose:
+      - "3000"
   db:
     container_name: Travel-financial-journal-mongoDB
     image: mongodb/mongodb-community-server:latest
@@ -27,3 +27,13 @@ services:
       - type: bind
         source: ./data
         target: /data/db
+
+  web:
+    image: nginx:latest
+    ports:
+      - "${WEB_PORT}:80"
+    volumes:
+      - ./nginx/:/etc/nginx/conf.d/
+    depends_on:
+      - api
+      - front
