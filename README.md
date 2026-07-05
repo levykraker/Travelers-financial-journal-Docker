@@ -1,10 +1,10 @@
-# Travelers Financial Journal 
+# Travelers Financial Journal
 
 ## Overview
 
 This repository contains full application (frontend + backend) **Travelers Financial Journal**. It's an application to save your travels expanses. It enables users to securely track, manage, and organize their travel-related financial records.
 
-It is designed primarily for self-hosting. This repo allows you to run it on docker by using docker-compose. 
+It is designed primarily for self-hosting. This repo allows you to run it on docker by using docker-compose.
 
 The API provides authentication and full CRUD (Create, Read, Update, Delete) functionality for managing financial journal entries.
 
@@ -38,39 +38,45 @@ The API uses **JSON Web Tokens (JWT)** for secure authentication.
 ## How to build the app Travelers Financial Journal
 
 This repository contains two submodules:
+
 - [Travelers-financial-journal-Frontend](https://github.com/levykraker/Travelers-financial-journal-Frontend)
 - [Travelers-financial-journal-Backend](https://github.com/levykraker/Travelers-financial-journal-Backend)
 
 Below instruction step by step how to use this repository and run **Travelers Financial Journal** on your docker environment:
 
 1. Clone this repo by using `git clone https://github.com/levykraker/Travelers-financial-journal-Docker`
-2. Go to directory with cloned repository and get submodules by using `git submodule update --init --recursive` 
+2. Go to directory with cloned repository and get submodules by using `git submodule update --init --recursive`
 3. Create `.env` file in main directory. Should contains variables:
+
 ```
 WEB_DIR='../Travelers-financial-journal-Frontend' <--- Path to Frontend submodule
-WEB_PORT=80 <--- Under this port application will be available 
-BACKEND_DIR='../Travelers-financial-journal-Backend' <--- Path to Backend submodule 
+WEB_PORT=80 <--- Under this port application will be available
+BACKEND_DIR='../Travelers-financial-journal-Backend' <--- Path to Backend submodule
 API_PORT=3000 <--- On this port API will be available
 MONGO_ROOT=adm <--- Root user for DB
-MONGO_PASS=P@SSW0rd <--- Root password for DB 
-MONGO_DB= APIDB <--- Name of DB 
+MONGO_PASS=P@SSW0rd <--- Root password for DB
+MONGO_DB= APIDB <--- Name of DB
 ```
+
 4. In `Travelers-financial-journal-Frontend` create `.env` file. Should contain exactly variable. You can copy and paste:
-``REACT_APP_API_URL="/api""`` 
+   `VITE_API_URL="/api""`
 5. In `Travelers-financial-journal-Backend` create `.env` file. Should contains variables:
+
 ```
 DB_STRING = mongodb://adm:P%40SSW0rd@Travel-financial-journal-mongoDB:27017/ <--- connection string based on your variables from main .env
 DB_NAME = APIDB <--- DB name based on your variables from main .env. Should be the same as in .env in main directory.
-API_PORT = 3000 <--- API port based your variables from main .env based should be 3000. 
+API_PORT = 3000 <--- API port based your variables from main .env based should be 3000.
 JWT_SECRET = <--- Generated JWT secret
 ```
-After all this steps your application should be available under your API and port what you specify for frontend. 
+
+After all this steps your application should be available under your API and port what you specify for frontend.
 
 If will be needed instructions for MongoDB you will find [here](https://www.mongodb.com/docs/)
 
-### Docker 
+### Docker
 
 Docker based on images:
+
 - [anawalinski/reactjs-sandbox](https://hub.docker.com/r/anawalinski/reactjs-sandbox) - for Frontend and Backend
 - [mongodb/mongodb-community-server](https://hub.docker.com/r/mongodb/mongodb-community-server) -for MongoDB
 
