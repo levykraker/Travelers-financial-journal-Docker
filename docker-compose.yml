@@ -17,7 +17,7 @@ services:
       - "3000"
   db:
     container_name: Travel-financial-journal-mongoDB
-    image: mongodb/mongodb-community-server:latest
+    image: mongo
     restart: unless-stopped
     environment:
       - MONGODB_INITDB_ROOT_USERNAME=${MONGO_ROOT}
